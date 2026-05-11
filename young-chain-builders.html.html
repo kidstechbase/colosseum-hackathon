@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services – KidsTechBase</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --purple-dark: #2D0A6E;
+      --purple-main: #5B21D4;
+      --purple-mid: #7B3FE4;
+      --purple-light: #9B6FF0;
+      --purple-pale: #F3EEFF;
+      --purple-border: #D4BBFF;
+      --white: #ffffff;
+      --text-dark: #1A0A3C;
+      --text-mid: #4A3A6A;
+      --text-light: #7A6A9A;
+      --card-bg: #ffffff;
+      --nav-height: 72px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--nav-height);
+      background: var(--white);
+      border-bottom: 1px solid #EEE8FF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 60px;
+      box-shadow: 0 2px 12px rgba(91,33,212,0.07);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--purple-dark);
+      text-decoration: none;
+    }
+    .nav-logo span {
+      background: var(--purple-main);
+      color: white;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-mid);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--purple-main); }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-main) 60%, var(--purple-mid) 100%);
+      padding: 80px 60px 90px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 30%, rgba(155,111,240,0.3) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(45,10,110,0.5) 0%, transparent 50%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #E8D9FF;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 30px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.7;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ===== SECTION WRAPPER ===== */
+    .section {
+      padding: 80px 60px;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .section-header .overline {
+      display: block;
+      width: 48px;
+      height: 4px;
+      background: var(--purple-main);
+      border-radius: 4px;
+      margin: 0 auto 16px;
+    }
+    .section-header h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+    .section-header p {
+      font-size: 16px;
+      color: var(--text-light);
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ===== PROGRAMS GRID ===== */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ===== PROGRAM CARD ===== */
+    .program-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--purple-border);
+      border-radius: 20px;
+      padding: 36px 28px 28px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .program-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--purple-main), var(--purple-light));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .program-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(91,33,212,0.15);
+      border-color: var(--purple-main);
+    }
+    .program-card:hover::before { opacity: 1; }
+
+    .card-gems {
+      font-size: 20px;
+      color: var(--purple-main);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+    .gem-icon {
+      width: 22px; height: 22px;
+      display: inline-block;
+    }
+    .gem-icon svg { width: 100%; height: 100%; fill: none; stroke: var(--purple-main); stroke-width: 1.5; }
+
+    .card-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--purple-dark);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .card-subtitle {
+      font-size: 12.5px;
+      color: var(--text-light);
+      margin-bottom: 20px;
+    }
+
+    .card-section-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--purple-main);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin: 14px 0 6px;
+    }
+    .card-items {
+      font-size: 13px;
+      color: var(--text-mid);
+      line-height: 1.8;
+    }
+
+    .card-price-block {
+      margin-top: 18px;
+      padding: 14px;
+      background: var(--purple-pale);
+      border-radius: 12px;
+    }
+    .card-price-block .price-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--purple-main);
+      text-decoration: underline;
+      margin-bottom: 4px;
+    }
+    .card-price-block .price-value {
+      font-size: 13.5px;
+      color: var(--text-dark);
+      font-weight: 600;
+      line-height: 1.7;
+    }
+
+    .card-hint {
+      font-size: 11.5px;
+      color: var(--purple-mid);
+      font-weight: 600;
+      margin: 14px 0 4px;
+      letter-spacing: 0.2px;
+    }
+
+    .btn-whatsapp {
+      display: inline-block;
+      margin-top: 16px;
+      background: var(--purple-main);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 28px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      width: 100%;
+    }
+    .btn-whatsapp:hover { background: var(--purple-dark); transform: scale(1.02); }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 5, 60, 0.55);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: white;
+      border-radius: 22px;
+      max-width: 520px;
+      width: 100%;
+      padding: 36px 30px 28px;
+      position: relative;
+      max-height: 88vh;
+      overflow-y: auto;
+      animation: popIn 0.28s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.88) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px; right: 18px;
+      background: #F3EEFF;
+      border: none;
+      border-radius: 50%;
+      width: 32px; height: 32px;
+      font-size: 16px;
+      cursor: pointer;
+      color: var(--purple-main);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .modal-close:hover { background: var(--purple-border); }
+
+    .modal-header { text-align: center; margin-bottom: 24px; }
+    .modal-gems { font-size: 20px; color: var(--purple-main); margin-bottom: 8px; display: flex; justify-content: center; gap: 6px; }
+    .modal-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--purple-dark);
+      margin-bottom: 4px;
+    }
+    .modal-subtitle { font-size: 13px; color: var(--text-light); }
+
+    .tier-card {
+      border: 1px solid var(--purple-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      background: var(--purple-pale);
+      text-align: left;
+    }
+    .tier-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--purple-main);
+      margin-bottom: 3px;
+    }
+    .tier-age {
+      font-size: 12px;
+      color: var(--purple-light);
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+    .tier-desc {
+      font-size: 13px;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    .modal-book-btn {
+      display: block;
+      width: 100%;
+      margin-top: 20px;
+      background: var(--purple-main);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .modal-book-btn:hover { background: var(--purple-dark); }
+
+    /* ===== CTA BANNER ===== */
+    .cta-section {
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple-main));
+      padding: 80px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .cta-section h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 800;
+      color: white;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .cta-section p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.8);
+      max-width: 520px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+    .btn-cta {
+      display: inline-block;
+      background: white;
+      color: var(--purple-main);
+      border-radius: 30px;
+      padding: 14px 40px;
+      font-size: 16px;
+      font-weight: 800;
+      font-family: 'Nunito', sans-serif;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.25); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #fafafa;
+      border-top: 1px solid #EEE8FF;
+      padding: 48px 60px 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 48px;
+      max-width: 1100px;
+      margin: 0 auto 36px;
+    }
+    .footer-brand h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+    .footer-brand p { font-size: 14px; color: var(--text-light); line-height: 1.7; }
+    .footer-col h4 { font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 14px; }
+    .footer-col a {
+      display: block;
+      font-size: 14px;
+      color: var(--text-light);
+      text-decoration: none;
+      margin-bottom: 8px;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--purple-main); }
+    .footer-bottom {
+      border-top: 1px solid #EEE8FF;
+      padding-top: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-light);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .footer-bottom a { color: var(--purple-main); text-decoration: none; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero, .section, .cta-section, footer { padding-left: 20px; padding-right: 20px; }
+      .programs-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <span>KTB</span> KidsTechBase
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#" class="active">Services</a></li>
+    <li><a href="#">Testimonials</a></li>
+    <li><a href="#">Contact Us</a></li>
+    <li><a href="#">FAQ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">Our Programs</span>
+    <h1>Learning That Launches Futures</h1>
+    <p>From first lines of code to advanced AI — every program is built to meet your child exactly where they are and take them further.</p>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="section" style="background: #fdfbff;">
+  <div class="section-header">
+    <span class="overline"></span>
+    <h2>Our Programs</h2>
+    <p>Hands-on, 1-on-1 virtual programs tailored to your child's age and skill level</p>
+  </div>
+
+  <div class="programs-grid">
+
+    <!-- Rookie Program -->
+    <div class="program-card">
+      <div class="card-gems">
+        <span class="gem-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 19 8 17 20 12 22 7 20 5 8"/><polyline points="5 8 12 10 19 8"/><line x1="12" y1="10" x2="12" y2="22"/></svg></span>
+      </div>
+      <div class="card-title">Rookie Program</div>
+      <div class="card-subtitle">Ages 4–7 | Absolute beginners with zero coding experience</div>
+      <div class="card-section-label">What They'll Learn</div>
+      <div class="card-items">Basic block-based coding<br>Kid-friendly platforms<br>Colorful fun project creation<br>Intro to Python, C++, Scratch</div>
+      <div class="card-section-label">Schedule</div>
+      <div class="card-items">Tutor works with schedule set by parent</div>
+      <div class="card-section-label">Duration</div>
+      <div class="card-items">3–6 months</div>
+      <div class="card-section-label">Format</div>
+      <div class="card-items">Live Virtual 1-on-1 classes<br>Cloud-based project folder</div>
+      <div class="card-price-block">
+        <div class="price-label">Price</div>
+        <div class="price-value">$80/month<br>$100/month (above 10pm WAT)</div>
+      </div>
+      <a class="btn-whatsapp" href="https://wa.me/2349038285964" target="_blank">Book Via WhatsApp</a>
+    </div>
+
+    <!-- Lieutenant Program -->
+    <div class="program-card">
+      <div class="card-gems">
+        <span class="gem-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 19 8 17 20 12 22 7 20 5 8"/><polyline points="5 8 12 10 19 8"/><line x1="12" y1="10" x2="12" y2="22"/></svg></span>
+        <span class="gem-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 19 8 17 20 12 22 7 20 5 8"/><polyline points="5 8 12 10 19 8"/><line x1="12" y1="10" x2="12" y2="22"/></svg></span>
+      </div>
+      <div class="card-title">Lieutenant Program</div>
+      <div class="card-subtitle">Ages 8–12 | Beginner to intermediate with zero coding experience</div>
+      <div class="card-section-label">What They'll Learn</div>
+      <div class="card-items">Games, interactive stories & websites<br>Project-based real-life applications<br>Introduction to coding logic</div>
+      <div class="card-section-label">Schedule</div>
+      <div class="card-items">Tutor works with schedule set by parent</div>
+      <div class="card-section-label">Duration</div>
+      <div class="card-items">3–6 months</div>
+      <div class="card-section-label">Format</div>
+      <div class="card-items">Live Virtual 1-on-1 classes<br>Cloud-based project folder</div>
+      <div class="card-price-block">
+        <div class="price-label">Price</div>
+        <div class="price-value">$80/month<br>$100/month (above 10pm WAT)</div>
+      </div>
+      <a class="btn-whatsapp" href="https://wa.me/2349038285964" target="_blank">Book Via WhatsApp</a>
+    </div>
+
+    <!-- Captain Program -->
+    <div class="program-card" style="border-color: var(--purple-main); box-shadow: 0 4px 24px rgba(91,33,212,0.12);">
+      <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--purple-main),var(--purple-light));border-radius:20px 20px 0 0;"></div>
+      <div class="card-gems">
+        <span class="gem-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 19 8 17 20 12 22 7 20 5 8"/><polyline points="5 8 12 10 19 8"/><line x1="12" y1="10" x2="12" y2="22"/></svg></span>
+        <span class="gem-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 19 8 17 20 12 22 7 20 5 8"/><polyline points="5 8 12 10 19 8"/><line x1="12" y1="10" x2="12" y2="22"/></svg></span>
+        <span class="gem-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 19 8 17 20 12 22 7 20 5 8"/><polyline points="5 8 12 10 19 8"/><line x1="12" y1="10" x2="12" y2="22"/></svg></span>
+      </div>
+      <div class="card-title">Captain Program</div>
+      <div class="card-subtitle">Ages 13 and above | Advanced or experienced coders</div>
+      <div class="card-section-label">What They'll Learn</div>
+      <div class="card-items">Advanced aspect of coding<br>Self-built projects: HTML, CSS, JS, Python<br>Full Front-end development basics</div>
+      <div class="card-section-label">Schedule</div>
+      <div class="card-items">Tutor works with schedule set by parent</div>
+      <div class="card-section-label">Duration</div>
+      <div class="card-items">3–6 months</div>
+      <div class="card-section-label">Format</div>
+      <div class="card-items">Live Virtual 1-on-1 classes<br>Cloud-based project folder</div>
+      <div class="card-price-block">
+        <div class="price-label">Price</div>
+        <div class="price-value">$80/month<br>$100/month (above 10pm WAT)</div>
+      </div>
+      <a class="btn-whatsapp" href="https://wa.me/2349038285964" target="_blank">Book Via WhatsApp</a>
+    </div>
+
+    <!-- AI & ML Program -->
+    <div class="program-card">
+      <div class="card-gems">
+        <span class="gem-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 19 8 17 20 12 22 7 20 5 8"/><polyline points="5 8 12 10 19 8"/><line x1="12" y1="10" x2="12" y2="22"/></svg></span>
+        <span class="gem-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 19 8 17 20 12 22 7 20 5 8"/><polyline points="5 8 12 10 19 8"/><line x1="12" y1="10" x2="12" y2="22"/></svg></span>
+      </div>
+      <div class="card-title">AI & ML Program</div>
+      <div class="card-subtitle">Ages 8–12 | Beginner to intermediate with zero coding experience</div>
+      <div class="card-section-label">What They'll Learn</div>
+      <div class="card-items">Building facial recognition AI models<br>Developing AI models for fruit ID<br>Creating sound recognition AI models<br>Applying AI to real-world problems</div>
+      <div class="card-section-label">Schedule</div>
+      <div class="card-items">Tutor works with schedule set by parent</div>
+      <div class="card-section-label">Duration</div>
+      <div class="card-items">3 months</div>
+      <div class="card-section-label">Format</div>
+      <div class="card-items">Live Virtual 1-on-1 classes<br>Cloud-based project folder</div>
+      <div class="card-price-block">
+        <div class="price-label">Price</div>
+        <div class="price-value">$80/month<br>$100/month (above 10pm WAT)</div>
+      </div>
+      <a class="btn-whatsapp" href="https://wa.me/2349038285964" target="_blank">Book Via WhatsApp</a>
+    </div>
+
+    <!-- Young Chain Builders — has modal -->
+    <div class="program-card" id="ycb-card" style="cursor:pointer;">
+      <div class="card-gems">
+        <span class="gem-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 19 8 17 20 12 22 7 20 5 8"/><polyline points="5 8 12 10 19 8"/><line x1="12" y1="10" x2="12" y2="22"/></svg></span>
+        <span class="gem-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 19 8 17 20 12 22 7 20 5 8"/><polyline points="5 8 12 10 19 8"/><line x1="12" y1="10" x2="12" y2="22"/></svg></span>
+        <span class="gem-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 19 8 17 20 12 22 7 20 5 8"/><polyline points="5 8 12 10 19 8"/><line x1="12" y1="10" x2="12" y2="22"/></svg></span>
+      </div>
+      <div class="card-title">Young Chain Builders</div>
+      <div class="card-subtitle">Ages 8 and above | Novice – Native</div>
+      <div class="card-section-label">What They'll Learn</div>
+      <div class="card-items">Logic & Puzzle Building<br>NFTs & Blockchain Simulation<br>Smart Contracts & Token Systems<br>AI & Web3 Tools</div>
+      <div class="card-section-label">Schedule</div>
+      <div class="card-items">Tutor works with schedule set by parent</div>
+      <div class="card-section-label">Duration</div>
+      <div class="card-items">6 months – 1 year</div>
+      <div class="card-section-label">Format</div>
+      <div class="card-items">Live Virtual 1-on-1 classes<br>Cloud-based project folder</div>
+      <div class="card-price-block">
+        <div class="price-label">Price</div>
+        <div class="price-value">$80/month<br>$100/month (above 10pm WAT)</div>
+      </div>
+      <p class="card-hint">✦ Click to see program levels</p>
+      <button class="btn-whatsapp" onclick="event.stopPropagation();window.open('https://wa.me/2349038285964','_blank')">Book Via WhatsApp</button>
+    </div>
+
+    <!-- Python Programming & AI -->
+    <div class="program-card">
+      <div class="card-gems">
+        <span class="gem-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 19 8 17 20 12 22 7 20 5 8"/><polyline points="5 8 12 10 19 8"/><line x1="12" y1="10" x2="12" y2="22"/></svg></span>
+        <span class="gem-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 19 8 17 20 12 22 7 20 5 8"/><polyline points="5 8 12 10 19 8"/><line x1="12" y1="10" x2="12" y2="22"/></svg></span>
+      </div>
+      <div class="card-title">Python Programming & AI</div>
+      <div class="card-subtitle">Ages 10 and above | Beginner – Advanced</div>
+      <div class="card-section-label">What They'll Learn</div>
+      <div class="card-items">Logic Building & Problem Solving<br>Python Fundamentals & Real-World Coding<br>Game Dev & GUI Projects<br>Automation & AI with Python<br>Data Science & Machine Learning Basics<br>Web Development & API Projects</div>
+      <div class="card-section-label">Schedule</div>
+      <div class="card-items">Tutor works with schedule set by parent</div>
+      <div class="card-section-label">Duration</div>
+      <div class="card-items">6 months – 1 year</div>
+      <div class="card-section-label">Format</div>
+      <div class="card-items">Live Virtual 1-on-1 classes<br>Cloud-based project folder</div>
+      <div class="card-price-block">
+        <div class="price-label">Price</div>
+        <div class="price-value">$80/month<br>$100/month (above 10pm WAT)</div>
+      </div>
+      <a class="btn-whatsapp" href="https://wa.me/2349038285964" target="_blank">Book Via WhatsApp</a>
+    </div>
+
+    <!-- Ethical Hacking -->
+    <div class="program-card">
+      <div class="card-gems">
+        <span class="gem-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 19 8 17 20 12 22 7 20 5 8"/><polyline points="5 8 12 10 19 8"/><line x1="12" y1="10" x2="12" y2="22"/></svg></span>
+        <span class="gem-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 19 8 17 20 12 22 7 20 5 8"/><polyline points="5 8 12 10 19 8"/><line x1="12" y1="10" x2="12" y2="22"/></svg></span>
+      </div>
+      <div class="card-title">Ethical Hacking / Cybersecurity</div>
+      <div class="card-subtitle">Ages 13 and above | Beginner – Advanced</div>
+      <div class="card-section-label">What They'll Learn</div>
+      <div class="card-items">Scanning & Enumeration<br>Sniffing & Evasion Awareness<br>Web Security & Applications<br>Malware & Cyber Threats<br>Cloud Security<br>Penetration Testing Process</div>
+      <div class="card-section-label">Schedule</div>
+      <div class="card-items">Tutor works with schedule set by parent</div>
+      <div class="card-section-label">Duration</div>
+      <div class="card-items">6 months – 1 year</div>
+      <div class="card-section-label">Format</div>
+      <div class="card-items">Live Virtual 1-on-1 classes<br>Cloud-based project folder</div>
+      <div class="card-price-block">
+        <div class="price-label">Price</div>
+        <div class="price-value">$80/month<br>$100/month (above 10pm WAT)</div>
+      </div>
+      <a class="btn-whatsapp" href="https://wa.me/2349038285964" target="_blank">Book Via WhatsApp</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Ready to Empower Your Child with Tech Superpowers?</h2>
+  <p>Give your child a head start in the digital world with our fun, hands-on coding and tech programs designed for young minds.</p>
+  <a class="btn-cta" href="https://wa.me/2349038285964" target="_blank">Enroll Now</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>KidsTechBase</h3>
+      <p>A fun but intensive coding school for kids between ages 4–18 years in programming languages and Artificial Intelligence. Curriculum also extends to AI/ML & digital literacy classes for adults.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Testimonials</a>
+      <a href="#">Contact Us</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <a href="#">LinkedIn</a>
+      <a href="#">Twitter / X</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    Copyright © 2026 KidsTechBase | Powered by <a href="#">Makkan Innovation</a>
+  </div>
+</footer>
+
+<!-- YCB MODAL -->
+<div class="modal-overlay" id="ycbModal">
+  <div class="modal-box">
+    <button class="modal-close" id="ycbClose" aria-label="Close">✕</button>
+    <div class="modal-header">
+      <div class="modal-gems">
+        <span class="gem-icon"><svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:none;stroke:var(--purple-main);stroke-width:1.5"><polygon points="12 2 19 8 17 20 12 22 7 20 5 8"/><polyline points="5 8 12 10 19 8"/><line x1="12" y1="10" x2="12" y2="22"/></svg></span>
+        <span class="gem-icon"><svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:none;stroke:var(--purple-main);stroke-width:1.5"><polygon points="12 2 19 8 17 20 12 22 7 20 5 8"/><polyline points="5 8 12 10 19 8"/><line x1="12" y1="10" x2="12" y2="22"/></svg></span>
+        <span class="gem-icon"><svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:none;stroke:var(--purple-main);stroke-width:1.5"><polygon points="12 2 19 8 17 20 12 22 7 20 5 8"/><polyline points="5 8 12 10 19 8"/><line x1="12" y1="10" x2="12" y2="22"/></svg></span>
+      </div>
+      <div class="modal-title">Young Chain Builders</div>
+      <div class="modal-subtitle">Choose the level that fits your child</div>
+    </div>
+
+    <div class="tier-card">
+      <div class="tier-name">🧩 Sequence Starter</div>
+      <div class="tier-age">Ages 8–11 · Absolute newbies with zero Web3 experience</div>
+      <div class="tier-desc">Learn basic logic, sequences, and build simple digital puzzles that work like blockchain building blocks.</div>
+    </div>
+    <div class="tier-card">
+      <div class="tier-name">🎨 NFT Ninja</div>
+      <div class="tier-age">Ages 12–15 · Intermediate with little Web3 experience</div>
+      <div class="tier-desc">Create simple NFT art projects, understand how data moves through a network, and run their first mini blockchain simulation.</div>
+    </div>
+    <div class="tier-card">
+      <div class="tier-name">⚙️ Token Tinker</div>
+      <div class="tier-age">Ages 15+ · Degens in the Web3 space</div>
+      <div class="tier-desc">Write smart contract basics, build a simple token system, and validate transactions in a supervised sandbox environment.</div>
+    </div>
+    <div class="tier-card">
+      <div class="tier-name">🤖 Data Detective</div>
+      <div class="tier-age">Ages 15+ · Intermediate or Degens in the Web3 space</div>
+      <div class="tier-desc">Train simple AI models, build chatbots, and understand how machine learning powers Web3 tools.</div>
+    </div>
+
+    <a class="modal-book-btn" href="https://wa.me/2349038285964" target="_blank">Book Via WhatsApp</a>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('ycbModal');
+  const ycbCard = document.getElementById('ycb-card');
+  const closeBtn = document.getElementById('ycbClose');
+
+  ycbCard.addEventListener('click', function(e) {
+    if (e.target.classList.contains('btn-whatsapp')) return;
+    modal.classList.add('open');
+  });
+
+  closeBtn.addEventListener('click', function() {
+    modal.classList.remove('open');
+  });
+
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) modal.classList.remove('open');
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') modal.classList.remove('open');
+  });
+</script>
+
+</body>
+</html>
